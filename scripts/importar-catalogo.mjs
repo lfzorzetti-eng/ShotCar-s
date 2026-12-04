@@ -1,8 +1,8 @@
 // Puxa FIPE, vPIC e Wikidata uma vez, normaliza e faz upsert em marcas e modelos.
 // Uso: npm run catalogo:importar [-- --sem-fipe --sem-vpic --sem-wikidata]
 import { readFile, writeFile } from 'node:fs/promises';
-import { conectar, fechar } from '../src/db.mjs';
-import { normalizar, resolverMarca, slugify, tituloDe } from '../src/normalizar.mjs';
+import { conectar, fechar } from '../server/infrastructure/db.mjs';
+import { normalizar, resolverMarca, slugify, tituloDe } from '../server/dominio/normalizar.mjs';
 
 const args = new Set(process.argv.slice(2));
 const curadoria = JSON.parse(await readFile(new URL('../curadoria.json', import.meta.url), 'utf8'));
@@ -12,7 +12,7 @@ const MARCAS = curadoria.marcas; // só as marcas do MVP
 const conhecidos = {};
 for (const [marca, { album }] of Object.entries(MARCAS)) {
   const nomes = album.flatMap((e) => [{ n: normalizar(e.nome), nome: e.nome }, ...(e.aliases ?? []).map((a) => ({ n: normalizar(a), nome: e.nome }))]);
-  conhecidos[marca] = nomes.sort((a, b) => b.n.length - a.n.length);
+  conhecidos[marca] = nomes.toSorted((a, b) => b.n.length - a.n.length);
 }
 
 const modelos = new Map(); // slug → acumulado de todas as fontes

@@ -18,5 +18,5 @@ for (const { name } of models) {
 }
 
 console.log(`Modelos com visão em ${host}:\n`);
-for (const nome of comVisao.sort()) console.log(`  ${nome}`);
+for (const nome of comVisao.toSorted()) console.log(`  ${nome}`);
 console.log(`\nOLLAMA_MODEL atual: ${process.env.OLLAMA_MODEL || 'gemma4:31b (padrão)'}`);

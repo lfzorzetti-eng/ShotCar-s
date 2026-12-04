@@ -1,9 +1,9 @@
 // Grava curadoria.json no Mongo (espaços do álbum, ordem e raridade) e lista slugs que não existem.
 // Uso: npm run catalogo:curadoria [-- --criar-faltantes]
 import { readFile } from 'node:fs/promises';
-import { conectar, fechar } from '../src/db.mjs';
-import { RARIDADES } from '../src/album.mjs';
-import { normalizar } from '../src/normalizar.mjs';
+import { conectar, fechar } from '../server/infrastructure/db.mjs';
+import { RARIDADES } from '../server/dominio/raridades.mjs';
+import { normalizar } from '../server/dominio/normalizar.mjs';
 
 const criarFaltantes = process.argv.includes('--criar-faltantes');
 const curadoria = JSON.parse(await readFile(new URL('../curadoria.json', import.meta.url), 'utf8'));

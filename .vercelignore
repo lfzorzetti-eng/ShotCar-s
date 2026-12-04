@@ -1,0 +1,15 @@
+# O que nunca sobe num deploy feito pela CLI (vercel deploy).
+.env
+.env.*
+!.env.example
+.claude/
+CLAUDE.md
+uploads/
+revisao-catalogo.md
+node_modules/
+web/dist/
+web/dist-e2e/
+coverage/
+test-results/
+playwright-report/
+e2e/__screenshots__/

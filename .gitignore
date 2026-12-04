@@ -6,3 +6,10 @@ revisao-catalogo.md
 .vercel
 .env*
 !.env.example
+.claude/
+CLAUDE.md
+coverage/
+*.tsbuildinfo
+web/dist-e2e/
+playwright-report/
+test-results/

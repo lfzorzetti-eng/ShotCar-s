@@ -3,8 +3,8 @@
 // Cada arquivo se chama pelo slug esperado: porsche-911.jpg, porsche-911-2.jpg, volkswagen-gol.png…
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { conectar, fechar } from '../src/db.mjs';
-import { criarReconhecedor } from '../src/reconhecimento/index.mjs';
+import { conectar, fechar } from '../server/infrastructure/db.mjs';
+import { criarReconhecedor } from '../server/infrastructure/reconhecimento/index.mjs';
 
 const pasta = process.argv[2];
 if (!pasta) {
@@ -18,7 +18,7 @@ await fechar();
 const slugs = new Set(catalogo.map((m) => m.slug));
 const reconhecedor = criarReconhecedor();
 
-const fotos = (await readdir(pasta)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+const fotos = (await readdir(pasta)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).toSorted();
 let acertosModelo = 0;
 let acertosMarca = 0;
 let testadas = 0;
